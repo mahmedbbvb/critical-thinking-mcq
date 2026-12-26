@@ -7,7 +7,7 @@
 <title>مراجعة التفكير الناقد · أسئلة MCQ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D9%81%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css?v=1">
-<link rel="stylesheet" href="extra.css?v=1">
+<link rel="stylesheet" href="extra.css?v=2">
 </head>
 <body>
 <header class="topbar">
@@ -34,8 +34,9 @@
 <main>
   <section id="quizView">
     <div class="mode-note" id="modeNote" hidden>
-      <strong>قسم البصمجة</strong>
-      <span>الأسئلة اللي إجابتها الصح <b>مش</b> أطول اختيار. اقرأ البصمة، احفظ الربط بين كلمة السؤال والإجابة، وفي الامتحان لو شفت الكلمة دي اختارها على طول.</span>
+      <strong id="noteTitle">قسم البصمجة</strong>
+      <span id="noteBody">الأسئلة اللي إجابتها الصح <b>مش</b> أطول اختيار. اقرأ البصمة، احفظ الربط بين كلمة السؤال والإجابة، وفي الامتحان لو شفت الكلمة دي اختارها على طول.</span>
+      <button id="runListBtn" type="button" class="note-btn" hidden>اعرض القائمة</button>
     </div>
 
     <div class="qhead">
@@ -94,6 +95,7 @@
       <h2>قسم أخطائي</h2>
       <p id="mistakesSummary" class="muted"></p>
       <p class="mistakes-hint">كل سؤال غلط فيه بيدخل هنا. اضغط «حل تاني» وتجاوب صح، وأول ما تجاوب صح يخرج من القسم لوحده.</p>
+      <button id="startRunBtn" type="button" class="run-start" hidden>ابدأ حل الأخطاء</button>
     </div>
     <div class="filters" id="mistakeFilters"></div>
     <div id="mistakesList" class="mistakes-list"></div>
@@ -160,7 +162,7 @@
     <p class="intro-line">الإجابات الصح مأخوذة من سطر ANSWER في الملف نفسه، فمفيش تخمين.</p>
     <p class="intro-line">زرار «بصمجة» بيعرض بس الأسئلة اللي إجابتها الصح مش أطول اختيار، وده اللي محتاج تحفظه لأن في الامتحان لو مش عارف السؤال هتختار أطول إجابة.</p>
     <p class="intro-line">تحت كل سؤال بعد ما تجاوب: الكلمات المهمة (English = عربي) والشرح بالمصري. وفي قسم البصمجة البصمة ظاهرة قبل ما تجاوب عشان تحفظها.</p>
-    <p class="intro-line">قسم «أخطائي» بيجمع كل سؤال غلطت فيه. اضغط «حل تاني» وتجاوب صح، وأول ما تجاوب صح يخرج من القسم لوحده.</p>
+    <p class="intro-line">زرار «أخطائي» بيفتحلك على طول الأسئلة اللي غلطت فيها، واحدة ورا التانية، تجاوبها تاني. وأول ما تجاوب سؤال صح بيخرج من قسم أخطائي على طول.</p>
     <p class="intro-line">ترتيب الأسئلة والاختيارات بيتغيّر كل مرة تفتح التطبيق، عشان تحفظ السؤال مش مكانه.</p>
     <p class="intro-line">إجاباتك وتقدمك محفوظين على الجهاز ده بس، مفيش حساب ولا سيرفر.</p>
     <p class="intro-highlight">وصلي على النبي <img class="saw" src="saw.png" alt="ﷺ" width="26" height="24"></p>
@@ -172,6 +174,6 @@
 </div>
 <div class="toast" id="toast" hidden></div>
 <script src="data.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
