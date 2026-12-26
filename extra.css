@@ -204,3 +204,79 @@ main{padding-bottom:86px}
  .explain-text{font-size:15px}
  .terms li{font-size:14px}
 }
+
+/* ---------- fit the question + options on one screen ---------- */
+
+/* compact one-line note bar */
+.mode-note{padding:6px 10px}
+.note-line{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.note-line strong{font-size:12px; white-space:nowrap}
+.note-toggle{
+  width:20px; height:20px; min-height:0; border-radius:50%; padding:0;
+  border:1px solid #fcd34d; background:#fff; color:#92400e;
+  font-size:11px; font-weight:800; line-height:18px; cursor:pointer; flex:none;
+}
+.note-btn{margin-top:0}
+.mode-note span{display:block; margin-top:4px; font-size:11.5px; line-height:1.6}
+
+/* progressive compaction, applied by JS only when the screen cannot hold the question */
+html.fit-1 .qhead{display:none}
+html.fit-1 .qcard{padding:12px 14px; margin-bottom:10px}
+html.fit-1 .qtext{font-size:17px; line-height:1.45}
+html.fit-1 .qcase{font-size:12px; line-height:1.6; padding:8px 10px; margin-bottom:8px}
+html.fit-1 .opt{min-height:42px; padding:9px 12px; font-size:14.5px}
+html.fit-1 .options{gap:7px}
+html.fit-1 .feedback{margin-top:8px; font-size:12.5px}
+html.fit-1 .bscard{padding:8px 10px; margin-top:10px}
+html.fit-1 .bscard p{font-size:12.5px; line-height:1.6}
+
+html.fit-2 .qcard{padding:10px 12px; margin-bottom:8px}
+html.fit-2 .qtext{font-size:15.5px}
+html.fit-2 .qcase{font-size:11.5px}
+html.fit-2 .opt{min-height:36px; padding:7px 11px; font-size:13.5px}
+html.fit-2 .options{gap:5px}
+html.fit-2 .feedback{margin-top:6px; font-size:12px}
+html.fit-2 .mode-note{padding:4px 8px}
+
+html.fit-3 .qcard{padding:8px 10px; margin-bottom:6px}
+html.fit-3 .qtext{font-size:14px; line-height:1.4}
+html.fit-3 .qcase{font-size:11px}
+html.fit-3 .opt{min-height:31px; padding:5px 10px; font-size:12.5px; line-height:1.35}
+html.fit-3 .options{gap:4px}
+html.fit-3 .feedback{margin-top:5px; font-size:11.5px}
+html.fit-3 .qchip{font-size:10px; padding:2px 7px}
+
+html.fit-4 .qtext{font-size:13px}
+html.fit-4 .opt{min-height:28px; padding:4px 9px; font-size:12px}
+html.fit-4 .options{gap:3px}
+html.fit-4 .qcard{padding:7px 9px; margin-bottom:5px}
+
+@media (max-height:560px){
+ .pagefoot{display:none}
+}
+
+/* when even the smallest size does not fit, the page scrolls (case studies) */
+html.fit-scroll main{padding-bottom:86px}
+
+/* very short screens (landscape phone): shrink the frame too */
+@media (max-height:480px){
+ .topbar{padding:3px 10px 3px}
+ .brand{font-size:11px}
+ .author{font-size:8.5px}
+ .tab{padding:3px 7px; font-size:10.5px; min-height:22px}
+ .tab .badge{font-size:9px; line-height:13px; min-width:13px}
+ .filterbar{margin-top:2px; padding-bottom:1px}
+ .chip{padding:2px 7px; font-size:10px; min-height:21px}
+ .navbar{padding:4px 10px calc(4px + env(safe-area-inset-bottom))}
+ .nav-btn{min-height:34px; font-size:12.5px}
+ main{padding-bottom:64px; padding-top:4px}
+}
+
+/* the hint line under the options is not needed when space is tight */
+html.fit-3 .feedback.muted{display:none}
+html.fit-4 .qtext{font-size:12.5px}
+html.fit-4 .opt{min-height:26px; padding:3px 8px; font-size:11.5px}
+html.fit-4 .options{gap:2px}
+
+/* phones: the counter line under the chips duplicates the question meta and clips */
+@media (max-width:520px){ .topbar .meta{display:none} }
