@@ -7,7 +7,7 @@
 <title>مراجعة التفكير الناقد · أسئلة MCQ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D9%81%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css?v=1">
-<link rel="stylesheet" href="extra.css?v=4">
+<link rel="stylesheet" href="extra.css?v=5">
 </head>
 <body>
 <header class="topbar">
@@ -45,34 +45,40 @@
       <span class="qchip pos" id="qPos">1 / 306</span>
     </div>
 
-    <div class="qcard" id="qCard">
-      <p class="qcase" id="qCase" hidden></p>
-      <p class="qtext" id="qText"></p>
-    </div>
+    <div class="qcols">
+      <div class="qmain">
+        <div class="qcard" id="qCard">
+          <p class="qcase" id="qCase" hidden></p>
+          <p class="qtext" id="qText"></p>
+        </div>
 
-    <div class="bscard" id="bsCard" hidden>
-      <div class="bs-title">البصمة</div>
-      <p id="bsText"></p>
-    </div>
+        <div class="bscard" id="bsCard" hidden>
+          <div class="bs-title">البصمة</div>
+          <p id="bsText"></p>
+        </div>
 
-    <div class="options" id="options" role="group" aria-label="الاختيارات"></div>
+        <div class="options" id="options" role="group" aria-label="الاختيارات"></div>
 
-    <p class="feedback" id="feedback" aria-live="polite"></p>
-    <button id="retryBtn" type="button" class="retry" hidden>جرّب تاني</button>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <button id="retryBtn" type="button" class="retry" hidden>جرّب تاني</button>
 
-    <p class="qex" id="qEx" hidden></p>
-    <p class="qdup" id="qDup" hidden></p>
-
-    <div class="study" id="studyBlock" hidden>
-      <div class="study-card">
-        <div class="study-title">الكلمات المهمة</div>
-        <ul class="terms" id="termsList"></ul>
+        <p class="qdup" id="qDup" hidden></p>
       </div>
-      <div class="study-card explain-card">
-        <div class="study-title">الشرح</div>
-        <p class="explain-text" id="explainText"></p>
-      </div>
-    </div>
+
+      <aside class="qside">
+        <p class="side-hint" id="sideHint" hidden>جاوب السؤال، وهتلاقي هنا البصمة والكلمات المهمة والشرح.</p>
+        <p class="qex" id="qEx" hidden></p>
+
+        <div class="study" id="studyBlock" hidden>
+          <div class="study-card">
+            <div class="study-title">الكلمات المهمة</div>
+            <ul class="terms" id="termsList"></ul>
+          </div>
+          <div class="study-card explain-card">
+            <div class="study-title">الشرح</div>
+            <p class="explain-text" id="explainText"></p>
+          </div>
+        </div>
 
     <div class="pagefoot">
       <a class="foot-btn hub" href="https://mahmedbbvb.github.io/">
@@ -88,6 +94,9 @@
         <span>مسح البيانات</span>
       </button>
     </div>
+      </aside>
+    </div>
+
   </section>
 
   <section id="mistakesView" hidden>
@@ -174,6 +183,6 @@
 </div>
 <div class="toast" id="toast" hidden></div>
 <script src="data.js?v=1"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
