@@ -59,6 +59,10 @@
     noteTitle: document.getElementById('noteTitle'),
     noteBody: document.getElementById('noteBody'),
     runListBtn: document.getElementById('runListBtn'),
+    noteToggle: document.getElementById('noteToggle'),
+    topbar: document.querySelector('.topbar'),
+    qhead: document.querySelector('.qhead'),
+    qmain: document.querySelector('.qmain'),
     startRunBtn: document.getElementById('startRunBtn'),
     qChip: document.getElementById('qChip'),
     qLec: document.getElementById('qLec'),
@@ -429,6 +433,48 @@
     toast('خلصت مراجعة الأخطاء');
   }
 
+  /* ---------------- keep the question and its options on one screen ---------------- */
+
+  var FIT_MAX = 4;
+
+  function clearFit() {
+    for (var i = 0; i <= FIT_MAX; i++) document.documentElement.classList.remove('fit-' + i);
+    document.documentElement.classList.remove('fit-scroll');
+  }
+
+  function fitContentHeight() {
+    var head = el.qhead.getBoundingClientRect();
+    var top = head.height > 0 ? head.top : el.qmain.getBoundingClientRect().top;
+    var bottom = el.qmain.getBoundingClientRect().bottom;
+    return bottom - top;
+  }
+
+  function fitAvailable() {
+    var navTop = el.navbar.getBoundingClientRect().top;
+    var topBottom = el.topbar.getBoundingClientRect().bottom;
+    return navTop - topBottom - 10;
+  }
+
+  function fitView() {
+    clearFit();
+    var available = fitAvailable();
+    if (available < 120) return;
+    // A long case study cannot be squeezed onto a short screen: let it scroll
+    // instead of shrinking the whole page to unreadable sizes.
+    var caseBox = document.getElementById('qCase');
+    var longCase = caseBox && !caseBox.hidden && caseBox.offsetHeight > available * 0.45;
+    if (longCase || fitContentHeight() > available * 2.2) {
+      document.documentElement.classList.add('fit-scroll');
+      return;
+    }
+    var level = 0;
+    while (level < FIT_MAX && fitContentHeight() > available) {
+      level++;
+      document.documentElement.classList.add('fit-' + level);
+    }
+    if (fitContentHeight() > available) document.documentElement.classList.add('fit-scroll');
+  }
+
   function renderQuiz(scrollTop) {
     if (state.view === 'run' && !state.run) state.view = 'quiz';
     var isRun = state.view === 'run';
@@ -448,6 +494,7 @@
       el.noteTitle.textContent = 'قسم البصمجة';
       el.noteBody.innerHTML = 'الأسئلة اللي إجابتها الصح <b>مش</b> أطول اختيار. اقرأ البصمة، احفظ الربط بين كلمة السؤال والإجابة، وفي الامتحان لو شفت الكلمة دي اختارها على طول.';
     }
+    if (el.modeNote.hidden) { el.noteBody.hidden = true; el.noteToggle.setAttribute('aria-expanded', 'false'); }
 
     var arr = currentArr();
     if (!isRun && !arr.length) { state.scope = 'all'; arr = seqFor(state.view, 'all'); }
@@ -567,6 +614,7 @@
 
     updateBadge();
     if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    fitView();
   }
 
   function choose(k) {
@@ -610,6 +658,7 @@
     else if (wrongItems('all').length === 0) toast('مفيش أخطاء متبقية');
 
     updateBadge();
+    fitView();
   }
 
   function step(delta) {
@@ -842,6 +891,14 @@
   });
 
   el.runListBtn.addEventListener('click', function () { renderMistakes(); });
+  el.noteToggle.addEventListener('click', function () {
+    var open = el.noteBody.hidden;
+    el.noteBody.hidden = !open;
+    el.noteToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    fitView();
+  });
+  window.addEventListener('resize', function () { fitView(); });
+  window.addEventListener('orientationchange', function () { setTimeout(fitView, 250); });
   el.startRunBtn.addEventListener('click', function () { startRun(); });
 
   el.clearBtn.addEventListener('click', openModal);
