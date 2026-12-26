@@ -125,3 +125,82 @@ main{padding-bottom:86px}
 @media (min-width:520px){
  .brandwrap{flex-direction:row; align-items:baseline}
 }
+
+
+/* ---------- large screens (tablet landscape, laptop) ---------- */
+.side-hint{display:none}
+
+@media (min-width:900px){
+  main{max-width:1180px; padding-left:24px; padding-right:24px; padding-bottom:96px}
+  .topbar{padding:8px 24px 6px}
+  .topbar-inner{max-width:1180px}
+  .filterbar{margin-left:0; margin-right:0; padding-left:0; padding-right:0}
+  .navbar{max-width:1180px; padding-left:24px; padding-right:24px}
+
+  .qcols{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(340px,.78fr); column-gap:34px; align-items:start}
+  .qmain{min-width:0}
+  .qside{min-width:0; position:sticky; top:104px}
+  .side-hint{
+    display:block; margin:0; padding:16px 18px; font-size:13.5px; line-height:1.9;
+    color:var(--muted); background:#fff; border:1px dashed var(--line); border-radius:14px;
+  }
+
+  .qhead{margin:12px 2px 12px}
+  .qcard{padding:22px 24px; margin-bottom:18px}
+  .qtext{font-size:21px; line-height:1.6}
+  .qcase{font-size:14px; line-height:1.85; padding:12px 15px; margin-bottom:12px}
+
+  .options{gap:11px}
+  .opt{font-size:16.5px; min-height:60px; padding:15px 17px; border-radius:15px}
+  .feedback{font-size:15.5px}
+  .retry{font-size:14px; padding:10px 20px}
+
+  .bscard{padding:14px 16px; margin-top:16px}
+  .bscard p{font-size:15px; line-height:1.85}
+  .qex{font-size:14px; padding:13px 15px; line-height:1.85; margin-top:0}
+  .qside .qex{margin-bottom:10px}
+
+  .study{gap:12px; margin-top:0}
+  .study-card{padding:14px 16px}
+  .study-title{font-size:13px}
+  .terms li{font-size:13.5px; padding:6px 9px}
+  .explain-text{font-size:14px; line-height:1.95}
+
+  /* mistakes list: two columns on wide screens */
+  .mistakes-head{margin:2px 0 14px}
+  .mistakes-list{grid-template-columns:1fr 1fr; gap:14px; align-items:start}
+  .m-group{grid-column:1 / -1}
+}
+
+@media (min-width:1400px){
+  main{max-width:1320px}
+  .topbar-inner{max-width:1320px}
+  .navbar{max-width:1320px}
+  .qcols{grid-template-columns:minmax(0,1.5fr) minmax(380px,.75fr)}
+}
+
+/* header content follows the wide layout */
+@media (min-width:900px){
+ .topbar .topbar-inner{max-width:1180px}
+ .qside .pagefoot{margin-top:16px; gap:8px}
+ .qside .foot-btn{flex:1 1 100%; min-height:42px}
+}
+@media (min-width:1400px){
+ .topbar .topbar-inner{max-width:1320px}
+}
+
+/* sidebar fills the column and keeps its controls at the bottom */
+@media (min-width:900px){
+ .qside{display:flex; flex-direction:column; gap:10px; min-height:calc(100vh - 230px)}
+ .qside .pagefoot{margin-top:auto}
+}
+
+/* portrait tablet: a little wider than a phone, still one column */
+@media (min-width:700px) and (max-width:899px){
+ main{max-width:760px}
+ .qtext{font-size:18px}
+ .opt{font-size:16px; padding:15px 16px}
+ .qcase{font-size:13.5px}
+ .explain-text{font-size:15px}
+ .terms li{font-size:14px}
+}
