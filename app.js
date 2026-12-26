@@ -56,6 +56,10 @@
     progress: document.getElementById('progressFill'),
     quizView: document.getElementById('quizView'),
     modeNote: document.getElementById('modeNote'),
+    noteTitle: document.getElementById('noteTitle'),
+    noteBody: document.getElementById('noteBody'),
+    runListBtn: document.getElementById('runListBtn'),
+    startRunBtn: document.getElementById('startRunBtn'),
     qChip: document.getElementById('qChip'),
     qLec: document.getElementById('qLec'),
     qPos: document.getElementById('qPos'),
@@ -186,7 +190,7 @@
     try {
       localStorage.setItem(KEY, JSON.stringify({
         v: 1,
-        view: state.view === 'mistakes' ? 'quiz' : state.view,
+        view: (state.view === 'mistakes' || state.view === 'run') ? 'quiz' : state.view,
         scope: state.scope,
         anchor: state.anchor,
         answers: state.answers
@@ -363,31 +367,108 @@
     }
   }
 
+  /* ---------------- mistakes run ---------------- */
+
+  function runKey(s, qi) { return s + ':' + qi; }
+
+  function runArr() { return (state.run && state.run.items) ? state.run.items : []; }
+
+  function runIndex() {
+    if (!state.run || !state.run.items.length) return 0;
+    return clamp(state.run.i, 0, state.run.items.length - 1);
+  }
+
+  function runStats() {
+    var ans = 0, corr = 0;
+    runArr().forEach(function (it) {
+      if (state.run.redone[runKey(it.s, it.qi)]) {
+        ans++;
+        if (isCorrect(it)) corr++;
+      }
+    });
+    return { total: runArr().length, ans: ans, corr: corr };
+  }
+
+  function currentArr() {
+    if (state.view === 'run') return runArr();
+    return seqFor(state.view, state.scope);
+  }
+
+  function currentIdx() {
+    if (state.view === 'run') return runIndex();
+    return idxOfAnchor(currentArr());
+  }
+
+  // In a run every question starts fresh, even one he already answered wrong.
+  function currentChosen(it) {
+    if (state.view === 'run' && state.run && !state.run.redone[runKey(it.s, it.qi)]) return undefined;
+    return chosenOf(it);
+  }
+
+  function startRun() {
+    var wrong = wrongItems('all');
+    if (!wrong.length) { renderMistakes(); return; }
+    state.run = {
+      items: wrong.map(function (it) { return { s: it.s, qi: it.qi }; }),
+      i: 0,
+      redone: {}
+    };
+    state.view = 'run';
+    save();
+    renderQuiz(true);
+  }
+
+  function endRun() {
+    state.run = null;
+    state.view = 'quiz';
+    save();
+    render();
+    toast('خلصت مراجعة الأخطاء');
+  }
+
   function renderQuiz(scrollTop) {
+    if (state.view === 'run' && !state.run) state.view = 'quiz';
+    var isRun = state.view === 'run';
+
     el.quizView.hidden = false;
     el.mistakesView.hidden = true;
     el.navbar.style.display = '';
-    el.scopeBar.hidden = false;
-    setTabs(state.view);
-    el.modeNote.hidden = state.view !== 'bsm';
+    el.scopeBar.hidden = isRun;
+    setTabs(isRun ? 'mistakes' : state.view);
 
-    var arr = seqFor(state.view, state.scope);
-    if (!arr.length) { state.scope = 'all'; arr = seqFor(state.view, 'all'); }
-
-    var idx = idxOfAnchor(arr);
-    if (idx < 0) {
-      var pick = firstUnanswered(arr) || arr[0];
-      state.anchor[state.view] = { s: pick.s, qi: pick.qi };
-      save();
-      idx = idxOfAnchor(arr);
+    el.modeNote.hidden = !(isRun || state.view === 'bsm');
+    el.runListBtn.hidden = !isRun;
+    if (isRun) {
+      el.noteTitle.textContent = 'مراجعة أخطائي';
+      el.noteBody.textContent = 'دي الأسئلة اللي غلطت فيها. جاوب كل واحد تاني، وأول ما تجاوب صح بيخرج من قسم أخطائي على طول.';
+    } else if (state.view === 'bsm') {
+      el.noteTitle.textContent = 'قسم البصمجة';
+      el.noteBody.innerHTML = 'الأسئلة اللي إجابتها الصح <b>مش</b> أطول اختيار. اقرأ البصمة، احفظ الربط بين كلمة السؤال والإجابة، وفي الامتحان لو شفت الكلمة دي اختارها على طول.';
     }
-    if (idx < 0) idx = 0;
+
+    var arr = currentArr();
+    if (!isRun && !arr.length) { state.scope = 'all'; arr = seqFor(state.view, 'all'); }
+    if (!arr.length) { state.run = null; state.view = 'quiz'; renderQuiz(scrollTop); return; }
+
+    var idx;
+    if (isRun) {
+      idx = runIndex();
+    } else {
+      idx = idxOfAnchor(arr);
+      if (idx < 0) {
+        var pick = firstUnanswered(arr) || arr[0];
+        state.anchor[state.view] = { s: pick.s, qi: pick.qi };
+        save();
+        idx = idxOfAnchor(arr);
+      }
+      if (idx < 0) idx = 0;
+    }
 
     var it = arr[idx];
     var sec = byId(it.s);
     var q = sec.q[it.qi];
-    var chosen = chosenOf(it);
-    var st = statsFor(arr);
+    var chosen = currentChosen(it);
+    var st = isRun ? runStats() : statsFor(arr);
 
     el.qChip.textContent = 'Q' + q.n;
     el.qLec.textContent = 'المحاضرة ' + sec.num;
@@ -402,7 +483,7 @@
     }
     el.qText.textContent = q.q;
 
-    el.counter.textContent = 'سؤال ' + (idx + 1) + ' من ' + arr.length;
+    el.counter.textContent = (isRun ? 'خطأ ' : 'سؤال ') + (idx + 1) + ' من ' + arr.length;
     el.answered.textContent = st.ans + ' مُجاب · ' + st.corr + ' صح';
     setProgress(st.ans, st.total);
 
@@ -472,7 +553,7 @@
     var last = idx === arr.length - 1;
     el.prev.disabled = idx === 0;
     el.next.disabled = false;
-    el.next.textContent = last ? 'راجع أخطاءك' : 'التالي';
+    el.next.textContent = last ? (isRun ? 'خلصت' : 'راجع أخطاءك') : 'التالي';
     el.next.classList.toggle('is-finish', last && chosen !== undefined);
 
     el.qCard.classList.remove('is-enter');
@@ -486,14 +567,15 @@
   }
 
   function choose(k) {
-    var arr = seqFor(state.view, state.scope);
-    var idx = idxOfAnchor(arr);
+    var arr = currentArr();
+    var idx = currentIdx();
     if (idx < 0) return;
     var it = arr[idx];
-    if (isAnswered(it)) return;
+    if (currentChosen(it) !== undefined) return;
 
     if (!state.answers[it.s]) state.answers[it.s] = {};
     state.answers[it.s][it.qi] = k;
+    if (state.view === 'run' && state.run) state.run.redone[runKey(it.s, it.qi)] = true;
     save();
 
     var sec = byId(it.s), q = sec.q[it.qi];
@@ -515,7 +597,7 @@
       el.qEx.innerHTML = mix(q.ex);
     }
 
-    var st = statsFor(arr);
+    var st = (state.view === 'run') ? runStats() : statsFor(arr);
     el.answered.textContent = st.ans + ' مُجاب · ' + st.corr + ' صح';
     setProgress(st.ans, st.total);
 
@@ -528,29 +610,37 @@
   }
 
   function step(delta) {
-    var arr = seqFor(state.view, state.scope);
-    var idx = idxOfAnchor(arr);
+    var arr = currentArr();
+    var idx = currentIdx();
     if (idx < 0) idx = 0;
     var next = clamp(idx + delta, 0, arr.length - 1);
     if (next === idx) return;
-    state.anchor[state.view] = { s: arr[next].s, qi: arr[next].qi };
-    save();
+    if (state.view === 'run') {
+      state.run.i = next;
+    } else {
+      state.anchor[state.view] = { s: arr[next].s, qi: arr[next].qi };
+      save();
+    }
     renderQuiz(true);
   }
 
   function nextAction() {
-    var arr = seqFor(state.view, state.scope);
-    var idx = idxOfAnchor(arr);
-    if (idx === arr.length - 1) { state.view = 'mistakes'; renderMistakes(); return; }
+    var arr = currentArr();
+    var idx = currentIdx();
+    if (idx === arr.length - 1) {
+      if (state.view === 'run') { endRun(); return; }
+      state.view = 'mistakes'; renderMistakes(); return;
+    }
     step(1);
   }
 
   function retryCurrent() {
-    var arr = seqFor(state.view, state.scope);
-    var idx = idxOfAnchor(arr);
+    var arr = currentArr();
+    var idx = currentIdx();
     if (idx < 0) return;
     var it = arr[idx];
     if (state.answers[it.s]) delete state.answers[it.s][it.qi];
+    if (state.view === 'run' && state.run) delete state.run.redone[runKey(it.s, it.qi)];
     save();
     renderQuiz(false);
   }
@@ -589,6 +679,7 @@
       : 'مفيش أخطاء لحد الآن.';
 
     el.mistakesList.innerHTML = '';
+    el.startRunBtn.hidden = !wrong.length;
 
     if (!items.length) {
       var p = document.createElement('p');
@@ -693,6 +784,7 @@
 
   function render() {
     if (state.view === 'mistakes') { renderMistakes(); return; }
+    if (state.view === 'run') { renderQuiz(false); return; }
     renderScopeBar();
     renderQuiz(false);
   }
@@ -741,8 +833,13 @@
     state.view = 'bsm'; save(); render();
   });
   el.tabMistakes.addEventListener('click', function () {
-    renderMistakes();
+    if (state.view === 'mistakes') return;
+    if (wrongItems('all').length) startRun();
+    else renderMistakes();
   });
+
+  el.runListBtn.addEventListener('click', function () { renderMistakes(); });
+  el.startRunBtn.addEventListener('click', function () { startRun(); });
 
   el.clearBtn.addEventListener('click', openModal);
   el.clearBtnMistakes.addEventListener('click', openModal);
