@@ -7,7 +7,7 @@
 <title>مراجعة التفكير الناقد · أسئلة MCQ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D9%81%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css?v=1">
-<link rel="stylesheet" href="extra.css?v=5">
+<link rel="stylesheet" href="extra.css?v=6">
 </head>
 <body>
 <header class="topbar">
@@ -34,9 +34,12 @@
 <main>
   <section id="quizView">
     <div class="mode-note" id="modeNote" hidden>
-      <strong id="noteTitle">قسم البصمجة</strong>
-      <span id="noteBody">الأسئلة اللي إجابتها الصح <b>مش</b> أطول اختيار. اقرأ البصمة، احفظ الربط بين كلمة السؤال والإجابة، وفي الامتحان لو شفت الكلمة دي اختارها على طول.</span>
-      <button id="runListBtn" type="button" class="note-btn" hidden>اعرض القائمة</button>
+      <div class="note-line">
+        <strong id="noteTitle">قسم البصمجة</strong>
+        <button id="noteToggle" type="button" class="note-toggle" aria-expanded="false" aria-label="تفاصيل">؟</button>
+        <button id="runListBtn" type="button" class="note-btn" hidden>اعرض القائمة</button>
+      </div>
+      <span id="noteBody" hidden>الأسئلة اللي إجابتها الصح <b>مش</b> أطول اختيار. اقرأ البصمة، احفظ الربط بين كلمة السؤال والإجابة، وفي الامتحان لو شفت الكلمة دي اختارها على طول.</span>
     </div>
 
     <div class="qhead">
@@ -183,6 +186,6 @@
 </div>
 <div class="toast" id="toast" hidden></div>
 <script src="data.js?v=1"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
