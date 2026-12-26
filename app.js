@@ -643,12 +643,12 @@
 
       var c = document.createElement('div');
       c.className = 'm-chosen';
-      c.innerHTML = 'اخترت: <bdi dir="ltr">' + esc(it.q.o[it.chosen]) + '</bdi>';
+      c.innerHTML = '<span class="m-lab">اخترت</span><bdi dir="ltr">' + esc(it.q.o[it.chosen]) + '</bdi>';
       body.appendChild(c);
 
       var r = document.createElement('div');
       r.className = 'm-right';
-      r.innerHTML = 'الصح: <bdi dir="ltr">' + esc(it.q.o[it.q.a]) + '</bdi>';
+      r.innerHTML = '<span class="m-lab">الصح</span><bdi dir="ltr">' + esc(it.q.o[it.q.a]) + '</bdi>';
       body.appendChild(r);
 
       if (it.q.ex) {
