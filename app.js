@@ -74,6 +74,7 @@
     qEx: document.getElementById('qEx'),
     qDup: document.getElementById('qDup'),
     study: document.getElementById('studyBlock'),
+    sideHint: document.getElementById('sideHint'),
     terms: document.getElementById('termsList'),
     explain: document.getElementById('explainText'),
     mistakesView: document.getElementById('mistakesView'),
@@ -327,6 +328,7 @@
       el.study.hidden = true;
       el.terms.innerHTML = '';
       el.explain.textContent = '';
+      if (el.sideHint) el.sideHint.hidden = false;
       return;
     }
     el.terms.innerHTML = '';
@@ -349,6 +351,7 @@
     });
     el.explain.innerHTML = mix(q.explain || '');
     el.study.hidden = !(q.terms && q.terms.length) && !q.explain;
+    if (el.sideHint) el.sideHint.hidden = !el.study.hidden;
   }
 
   function paintFeedback(q, chosen, correctPos) {
