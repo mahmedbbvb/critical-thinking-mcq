@@ -1,0 +1,57 @@
+/* ---- Critical Thinking app additions ---- */
+
+/* بصمجة mode note */
+.mode-note{
+ max-width:640px; margin:10px auto 0; padding:10px 12px;
+ background:#fffbeb; border:1px solid #fde68a; color:#92400e;
+ border-radius:12px; font-size:12.5px; line-height:1.7;
+}
+.mode-note strong{display:block; font-size:13px; margin-bottom:2px}
+.mode-note b{color:#b45309}
+
+/* case-study text above the question */
+.qcase{
+ font-size:12.5px; line-height:1.75; color:#475569;
+ background:#f8fafc; border:1px solid var(--line); border-right:3px solid var(--accent);
+ border-radius:10px; padding:9px 11px; margin:0 0 10px;
+}
+
+/* بصمجة cue card (shown before answering in بصمجة mode) */
+.bscard{
+ max-width:640px; margin:12px auto 0;
+ background:#fffbeb; border:1px solid #fde68a; border-radius:12px;
+ padding:10px 12px;
+}
+.bs-title{
+ display:inline-block; font-size:11.5px; font-weight:800; color:#fff;
+ background:#d97706; border-radius:999px; padding:2px 9px; margin-bottom:6px;
+}
+.bscard p{margin:0; font-size:13.5px; line-height:1.75; color:#7c2d12; font-weight:600}
+
+/* retry button under a wrong answer */
+.retry{
+ margin-top:10px; border:1px solid var(--no-line); background:#fff; color:#b91c1c;
+ border-radius:999px; padding:8px 16px; font-size:13px; font-weight:700; cursor:pointer;
+ min-height:38px;
+}
+
+/* mistakes section extras */
+.mistakes-hint{font-size:12.5px; line-height:1.7; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:8px 11px; margin-top:8px}
+.m-case{font-size:12px; line-height:1.7; color:#64748b; background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:7px 9px; margin:6px 0}
+
+/* keep the bottom nav from covering the last option */
+main{padding-bottom:110px}
+
+/* English question / option text reads left-to-right */
+.qtext,.qcase,.m-q,.opt .ot{text-align:left}
+.qtext,.m-q{direction:ltr}
+.qcase{direction:ltr; text-align:left}
+.opt .ot{direction:ltr}
+
+/* brand must not be clipped by three tabs */
+.brand{font-size:13.5px}
+@media (max-width:430px){
+  .brand{font-size:12.5px}
+  .tab{padding:7px 9px; font-size:12px}
+  .tab .badge{font-size:10px; padding:0 4px}
+}
